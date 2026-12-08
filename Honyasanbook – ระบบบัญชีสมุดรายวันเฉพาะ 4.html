@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Honyasanbook – ระบบบัญชีสมุดรายวันเฉพาะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--c:#fff;--t:#3a3f55;--m:#7b8199;--b:#dfe4f2;--p:#b5c7fa;--g:#3d9970;--r:#e5566b;--h:#dfe6f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+header{background:#d6e0fa;border-bottom:2px solid #aebfee;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:19px;margin:0;color:#34408a}h1 small{display:block;font-weight:400;color:#5c6591;font-size:12px}h3{margin:0 0 10px;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:12px}
+.tabs,.chips{display:flex;gap:6px;margin-bottom:10px}.tabs{overflow-x:auto}.chips{flex-wrap:wrap;margin:0}
+button{font:inherit;border:1px solid var(--b);background:var(--c);color:var(--t);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+button.pri{background:var(--p);border-color:#8fa6ea;color:#2b3558;margin-top:10px;font-weight:600}
+.card.fm button.pri{background:var(--md);border:1px solid #111;color:#2b3558;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.28)}button.x{padding:3px 10px;color:var(--r);font-size:13px}button.x.ed{background:#bcd3ff;border-color:#6f8fe0;color:#2b4a9a;font-weight:600}button.x.dl{background:#ffc9d1;border-color:#e58a98;color:#a82a42;font-weight:600}button.d{color:var(--r)}
+button.tb{background:var(--lt);border:1px solid #111;color:var(--t)}button.tb.on{background:var(--md);font-weight:700}
+.tj{--lt:#f0eafc;--md:#cdbcf5}.tl{--lt:#e3effc;--md:#b3d3f5}.ts{--lt:#e0f6ea;--md:#aee3c6}.tt{--lt:#fff0e3;--md:#fbcfae}
+.bPJ{--lt:#ffe8f1;--md:#f8bcd5}.bSJ{--lt:#e4f6fa;--md:#aedcea}.bCR{--lt:#fff7d9;--md:#f5dc8f}.bCP{--lt:#e8edff;--md:#bcc8f7}.bGJ{--lt:#e8ebf3;--md:#cbd1de}
+.a1{--lt:#e4f7ec;--md:#a8e6bf}.a2{--lt:#f0eafc;--md:#cdbcf5}.a3{--lt:#e3f4fa;--md:#a9dcee}.a4{--lt:#fde6f0;--md:#f8b8d3}.a5{--lt:#fdf3d6;--md:#f7d98a}
+.card{background:#f4f7ff;border:1px solid #d3dcf3;border-radius:12px;padding:14px;margin-bottom:12px}
+.card.fm{background:var(--lt);border:1px solid var(--md)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{font-size:13px;color:var(--m);display:block;min-width:0}
+input,select{width:100%;min-width:0;max-width:100%;height:40px;padding:8px;margin-top:3px;border:1px solid #c9d4f0;border-radius:8px;background:#fff;color:var(--t);font:inherit}input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:#5b6cb0;color:#fff;text-align:left;font-size:14px;white-space:nowrap}td{white-space:nowrap}tr.ds td{white-space:normal}th,td{padding:6px 8px;border:0;border-left:1px solid #b6c1e3}th:first-child,td:first-child{border-left:0}.ar{margin:2px 0 0}.ar button{background:#bfeccf;border:1px solid #111;color:#1f5a3c;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.in{padding-left:30px}
+tr.f td{border-top:1px solid #b6c1e3}tr.ds td{background:#fff;color:#2b3558;font-size:13px;font-weight:400}tr.tot td{font-weight:700;font-size:15px;background:#d5d0f2;border-top:1px solid #555}
+.cd{display:inline-block;min-width:36px;text-align:center;padding:0 6px;border-radius:6px;font-size:12px;font-weight:700;color:#3b3f5c;margin-right:6px}
+.k1{background:#a8e6bf}.k2{background:#cdbcf5}.k3{background:#a9dcee}.k4{background:#f8b8d3}.k5{background:#f7d98a}
+tr.r10 td{background:#ecf8f1}tr.r11 td{background:#dff2e8}tr.r12 td{background:#d1ecdd}tr.r20 td{background:#f2edfc}tr.r21 td{background:#e8e0f9}tr.r22 td{background:#ddd2f5}tr.r30 td{background:#e9f5fb}tr.r31 td{background:#dceff8}tr.r32 td{background:#cee8f4}tr.r40 td{background:#fdeef5}tr.r41 td{background:#fbe0ec}tr.r42 td{background:#f8d2e3}tr.r50 td{background:#fefaee}tr.r51 td{background:#fcefc9}tr.r52 td{background:#f9e5ad}
+tr.ds td,tr.tot td{background-clip:padding-box}
+.dd{color:#3f6bd0}.cc{color:#d86a3f}th.dd{background:#5b6cb0;color:#c4ecff;font-weight:800;font-size:14px;box-shadow:inset 0 -4px 0 #5fd0ff}th.cc{background:#5b6cb0;color:#ffd3ea;font-weight:800;font-size:14px;box-shadow:inset 0 -4px 0 #ff80c2}td.dd,td.cc{font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--m);margin:0 0 10px}.lg .cd{margin-right:3px}
+.err{color:var(--r);font-weight:600;margin-top:6px}.vr{border:2px solid var(--r);background:#fff5f6}.vr.good{border:2px solid #7cc9a4;background:#effaf4}.vr div{margin:2px 0}.ok{color:var(--g);font-weight:600}.bad{color:var(--r);font-weight:700}
+.alert{border:2px solid var(--r);color:var(--r);border-radius:10px;padding:10px;font-weight:700;margin-bottom:10px;background:#fff5f6}
+tr.en{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.tabs.m,.f1,.tabs.b,.f2{--ff:var(--lt)}@supports(background:color-mix(in srgb,red 50%,white)){.tabs.m,.f1{--ff:color-mix(in srgb,var(--md) 30%,#fff)}.tabs.b,.f2{--ff:color-mix(in srgb,var(--md) 48%,#fff)}}.tabs.m,.tabs.b{--fb:var(--ff)}.tabs.m,.tabs.b{gap:4px;padding:0 6px;margin-bottom:-2px;position:relative;z-index:2}.tabs.m .tb,.tabs.b .tb{border:2px solid var(--md);border-radius:12px 12px 0 0;padding:8px 14px;background:var(--lt)}.tabs.m .tb.on,.tabs.b .tb.on{background:var(--fb);border-bottom-color:var(--fb);font-weight:700;box-shadow:none}
+.f1{background:var(--ff);border:2px solid var(--md);border-radius:14px;padding:10px;margin-bottom:8px}.f2{background:var(--ff);border:2px solid var(--md);border-radius:14px;padding:10px}.f2>.card:last-child,.f1>.card:last-child{margin-bottom:0}
+small,.mu{color:var(--m)}tr.cl{cursor:pointer}tr.cl:hover td{filter:brightness(.95)}.lk{color:#3f5fc4;cursor:pointer;text-decoration:underline;font-weight:600}.lk.nm{font-weight:800;text-decoration:none;font-size:15.5px}.nm.c1{color:#1a7a43}.nm.c2{color:#6a3fc2}.nm.c3{color:#18779a}.nm.c4{color:#bf2c6b}.nm.c5{color:#8f6100}
+</style></head><body>
+<header><h1>Honyasanbook<small>ระบบบันทึกบัญชีสมุดรายวันเฉพาะ · กิจการซื้อมาขายไป · ระบบ Periodic (บันทึกสิ้นงวด) · ไม่คิด VAT</small></h1><div id="act"></div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fd=d=>{const[a,b,c]=d.split('-');return c+'/'+b+'/'+(+a+543)};
+const r2=x=>Math.round(x*100)/100;
+const today=new Date().toISOString().slice(0,10);
+const ACC={101:'เงินสด',102:'ลูกหนี้การค้า (บัญชีคุม)',104:'วัสดุสำนักงาน',105:'เครื่องตกแต่ง',103:'เงินฝากธนาคาร',201:'เจ้าหนี้การค้า (บัญชีคุม)',202:'เจ้าหนี้อื่น',301:'ทุน-เจ้าของ',302:'ถอนใช้ส่วนตัว',401:'ขาย',507:'รับคืนและส่วนลด',403:'ส่วนลดรับ',404:'ค่าฝากวางสินค้ารับ',405:'รายได้อื่น',502:'ค่าขนส่งออก',503:'ค่าเช่า',504:'เงินเดือน',505:'ค่าสาธารณูปโภค',501:'ซื้อ',506:'ค่าขนส่งเข้า',402:'ส่งคืนและส่วนลด',508:'ส่วนลดจ่าย'};
+const BK={PJ:'สมุดรายวันซื้อ',SJ:'สมุดรายวันขาย',CR:'สมุดรายวันรับเงิน',CP:'สมุดรายวันจ่ายเงิน',GJ:'สมุดรายวันทั่วไป'};
+const BKS={PJ:'ร.ซ.',SJ:'ร.ข.',CR:'ร.ร.',CP:'ร.จ.',GJ:'ร.ท.'};
+const CRN=['201','202','301','401','403','402','404','405'];
+const isDr=a=>!CRN.includes(String(a));
+const cmp=(a,b)=>a.d.localeCompare(b.d)||a.id-b.id;
+const C0=()=>({PJ:0,SJ:0,CR:0,CP:0,GJ:0});
+let S={e:[],n:1,cn:C0(),tab:'j',bk:'PJ',acc:'101',sub:102,party:'',ti:0,cf:'',sp:0,d:today,g:[{a:'',p:'',d:'',c:''},{a:'',p:'',d:'',c:''}]},P=[];
+const MIG={1:{106:103,506:501,507:506,508:507,509:508},2:{402:507,507:402}};
+const mig=o=>{if(o){for(let v=o.v||1;v<3;v++){const M=MIG[v];(o.e||[]).forEach(e=>e.l.forEach(l=>{if(M[l.a])l.a=M[l.a]}))}o.v=3;(o.e||[]).forEach(e=>e.l.sort((a,b)=>(a.d?0:1)-(b.d?0:1)))}return o};
+try{const x=localStorage.getItem('hys2');if(x){const o=mig(JSON.parse(x));S.e=o.e||[];S.n=o.n||1;S.cn=o.cn||C0()}}catch(e){}
+const save=()=>{try{localStorage.setItem('hys2',JSON.stringify({e:S.e,n:S.n,cn:S.cn,v:3}))}catch(e){}S.ver=(S.ver||0)+1;if(REF&&!S.ro){S.dirty=1;clearTimeout(window._at);window._at=setTimeout(()=>saveDb(1),700)}};
+const exp=(n,a)=>({n,l:v=>[[a,v.a,0],[v.k,0,v.a]]});
+const TY={
+PJ:[{n:'ซื้อสินค้าเชื่อ',p:'เจ้าหนี้การค้า',l:v=>[[501,v.a,0],[201,0,v.a,v.p]]}],
+SJ:[{n:'ขายสินค้าเชื่อ',p:'ลูกหนี้การค้า',l:v=>[[102,v.a,0,v.p],[401,0,v.a]]}],
+CR:[{n:'รับชำระหนี้จากลูกหนี้',p:'ลูกหนี้การค้า',al:'จำนวนเงินที่ได้รับ',d:'ส่วนลดจ่าย (ถ้ามี)',l:v=>[[v.k,v.a,0],[508,v.d,0],[102,0,r2(v.a+v.d),v.p]]},
+ {n:'ขายสินค้าเป็นเงินสด',l:v=>[[v.k,v.a,0],[401,0,v.a]]},
+ {n:'เจ้าของนำเงินมาลงทุน',l:v=>[[v.k,v.a,0],[301,0,v.a]]},
+ {n:'รับค่าฝากวางสินค้า',l:v=>[[v.k,v.a,0],[404,0,v.a]]},
+ {n:'รับรายได้อื่น',l:v=>[[v.k,v.a,0],[405,0,v.a]]}],
+CP:[{n:'จ่ายชำระหนี้เจ้าหนี้การค้า',p:'เจ้าหนี้การค้า',al:'จำนวนเงินที่จ่าย',d:'ส่วนลดรับ (ถ้ามี)',l:v=>[[201,r2(v.a+v.d),0,v.p],[v.k,0,v.a],[403,0,v.d]]},
+ {n:'จ่ายชำระหนี้เจ้าหนี้อื่น',l:v=>[[202,v.a,0],[v.k,0,v.a]]},
+ {n:'ฝากเงินสดเข้าธนาคาร',x:1,l:v=>[[103,v.a,0],[101,0,v.a]]},{n:'ถอนเงินฝากธนาคารเป็นเงินสด',x:1,l:v=>[[101,v.a,0],[103,0,v.a]]},
+ exp('ซื้อสินค้าเป็นเงินสด',501),exp('จ่ายค่าขนส่งเข้า',506),exp('ซื้อวัสดุสำนักงาน',104),exp('ซื้อเครื่องตกแต่ง',105),exp('จ่ายค่าขนส่งออก',502),exp('จ่ายค่าเช่า',503),exp('จ่ายเงินเดือน',504),exp('จ่ายค่าสาธารณูปโภค',505),exp('เจ้าของถอนเงินใช้ส่วนตัว',302)]};
+const mk=(b,d,r,desc,l,t)=>({id:S.n++,b,d,r:r||'',desc,t:t||'',l:l.filter(x=>x[1]||x[2]).map(x=>({a:x[0],d:+x[1]||0,c:+x[2]||0,p:x[3]||''})).sort((a,b)=>(a.d?0:1)-(b.d?0:1))});
+function post(b,d,r,desc,l,t){const e=mk(b,d,r,desc,l,t);S.e.push(e);S.vr={id:e.id,b:e.b};save();draw()}
+const parties=()=>[...new Set(S.e.flatMap(e=>e.l.map(l=>l.p).filter(Boolean)))].map(p=>`<option value="${esc(p)}">`).join('');
+const TL='<datalist id=tl><option value="เงินสด"><option value="n/30"><option value="n/60"><option value="2/10, n/30"><option value="1/10, n/30"></datalist>';
+const IDX={},_c={};Object.keys(ACC).forEach(k=>{_c[k[0]]=(_c[k[0]]??-1)+1;IDX[k]=_c[k[0]]%3});const rc=a=>String(a)[0]+IDX[a];
+const ab=a=>`<span class="cd k${String(a)[0]}">${a}</span>`;
+const legend=()=>`<div class=lg>${[[1,'สินทรัพย์'],[2,'หนี้สิน'],[3,'ส่วนของเจ้าของ'],[4,'รายได้'],[5,'ค่าใช้จ่าย/ซื้อ']].map(x=>`<span><span class="cd k${x[0]}">${x[0]}xx</span>${x[1]}</span>`).join('')}<b class=dd>■ เดบิต (Dr)</b><b class=cc>■ เครดิต (Cr)</b></div>`;
+function goAcc(a){S.tab='l';S.acc=String(a);draw();scrollTo(0,0)}
+function goP(a,p){S.tab='s';S.sub=+a;S.party=p;draw();scrollTo(0,0)}
+function gl(acc,party){let bal=0;const rows=[];S.e.slice().sort(cmp).forEach(e=>e.l.forEach(l=>{if(l.a==acc&&(!party||l.p==party)){bal+=isDr(acc)?l.d-l.c:l.c-l.d;rows.push({e,l,bal:r2(bal)})}}));return rows}
+function glTable(rows,acc){if(!rows.length)return'<p class=mu>ยังไม่มีรายการ</p>';
+ const last=rows[rows.length-1].bal,side=(last>=0)==isDr(acc)?'เดบิต':'เครดิต';
+ return `<div class=sc><table><tr><th>วันที่<th>เลขที่<th>รายการ<th>สมุด<th class="n dd">เดบิต (Dr)<th class="n cc">เครดิต (Cr)<th class=n>คงเหลือ</tr>${rows.map(r=>`<tr class="r${rc(acc)}"><td>${fd(r.e.d)}<td>${esc(r.e.r)}<td>${esc(r.e.desc)}<td title="${BK[r.e.b]}">${BKS[r.e.b]}<td class="n dd">${r.l.d?fm(r.l.d):''}<td class="n cc">${r.l.c?fm(r.l.c):''}<td class=n>${fm(Math.abs(r.bal))}</tr>`).join('')}<tr class=tot><td colspan=6>ยอดคงเหลือ (ด้าน${side})<td class=n>${fm(Math.abs(last))}</tr></table></div>`}
+function formHTML(){const b=S.bk;if(b=='GJ')return gjForm();const t=TY[b][S.ti]||TY[b][0];
+ return `<div class="card fm b${b}"><h3>บันทึกรายการ – ${BK[b]}</h3><div class=grid>
+<label>วันที่<input type=date id=fd value="${S.d}" onchange="lk()"></label><label>เลขที่เอกสาร<input id=fr></label>
+${TY[b].length>1?`<label>ประเภทรายการ<select onchange="S.ti=this.value;S.d=$('#fd').value;draw()">${TY[b].map((x,i)=>`<option value=${i} ${i==S.ti?'selected':''}>${x.n}</option>`).join('')}</select></label>`:''}
+${t.p?`<label>ชื่อ${t.p}<input id=fp list=pl oninput="lk()" onchange="lk()"></label>`:''}
+${(b=='CR'||b=='CP')&&!t.x?`<label>${b=='CR'?'ช่องทางรับเงิน':'ช่องทางจ่ายเงิน'}<select id=fk onchange="S.k=this.value">${[[101,'เงินสด'],[103,'เงินฝากธนาคาร']].map(x=>`<option value=${x[0]} ${(S.k||101)==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>`:''}<label>${t.al||'จำนวนเงิน (บาท)'}<input id=fa class=am inputmode=decimal oninput="am(this)"></label>
+${t.d?`<label>${t.d}<input id=fx class=am inputmode=decimal oninput="am(this)"></label>`:''}
+<label>เงื่อนไขการชำระ<input id=ft list=tl oninput="this.dataset.auto=''" placeholder="เช่น n/30, 2/10, n/30"></label>
+<label style="grid-column:1/-1">หมายเหตุ<input id=fn></label></div><div id=lki style="margin-top:8px"></div><datalist id=pl>${parties()}</datalist>${TL}<div id=msg class=err></div>
+<button class=pri onclick=add()>บันทึก และผ่านรายการอัตโนมัติ</button></div>`}
+function add(){const b=S.bk,t=TY[b][S.ti]||TY[b][0],g=i=>$('#'+i),m=g('msg');
+ const v={a:+N(g('fa').value),d:g('fx')?+N(g('fx').value)||0:0,k:+(g('fk')?g('fk').value:101),p:g('fp')?g('fp').value.trim():''};
+ if(!(v.a>0))return m.textContent='กรุณากรอกจำนวนเงินมากกว่า 0';
+ if(t.p&&!v.p)return m.textContent='กรุณาระบุชื่อ'+t.p;
+ S.d=g('fd').value||today;const n=g('fn').value;
+ post(b,S.d,g('fr').value.trim(),t.n+(v.p?' – '+v.p:'')+(v.k==103?' [เงินฝากธนาคาร]':'')+(n?' ('+n+')':''),t.l(v),g('ft').value.trim())}
+function gjForm(){return `<div class="card fm bGJ"><h3>บันทึกรายการ – สมุดรายวันทั่วไป</h3><p class=mu style="margin-top:-6px">ใช้กับรายการที่บันทึกในสมุดเฉพาะไม่ได้ เช่น รับคืน/ส่วนลด ส่งคืนสินค้า ซื้อสินทรัพย์เชื่อ</p><div class=grid>
+<label>วันที่<input type=date value="${S.d}" onchange="S.d=this.value"></label><label>เลขที่เอกสาร<input value="${esc(S.gr||'')}" oninput="S.gr=this.value"></label><label>คำอธิบายรายการ<input value="${esc(S.gn||'')}" oninput="S.gn=this.value"></label><label>เงื่อนไขการชำระ<input list=tl value="${esc(S.gt||'')}" oninput="S.gt=this.value"></label></div>
+<div class=sc style="margin-top:8px"><table><tr><th>บัญชี<th>ชื่อลูกหนี้/เจ้าหนี้ (102, 201)<th class=dd>เดบิต (Dr)<th class=cc>เครดิต (Cr)<th></tr>${S.g.map((r,i)=>`<tr><td><select onchange="gs(${i},'a',this.value)"><option value="">เลือกบัญชี</option>${Object.keys(ACC).map(k=>`<option value=${k} ${r.a==k?'selected':''}>${k} ${ACC[k]}</option>`).join('')}</select><td><input list=pl value="${esc(r.p)}" oninput="gs(${i},'p',this.value)"><td><input class=am inputmode=decimal value="${CM(r.d)}" oninput="am(this);gs(${i},'d',N(this.value))"><td><input class=am inputmode=decimal value="${CM(r.c)}" oninput="am(this);gs(${i},'c',N(this.value))"><td><button class=x onclick="S.g.splice(${i},1);draw()">✕</button></tr>`).join('')}</table></div>
+<datalist id=pl>${parties()}</datalist>${TL}<div class=ar><button onclick="S.g.push({a:'',p:'',d:'',c:''});draw()">+ เพิ่มบรรทัด</button> <span id=gt></span></div><div id=msg class=err></div><button class=pri onclick=addG()>บันทึก และผ่านรายการอัตโนมัติ</button></div>`}
+function gs(i,k,v){S.g[i][k]=v;gtot()}
+function gtot(){const d=S.g.reduce((a,r)=>a+(+r.d||0),0),c=S.g.reduce((a,r)=>a+(+r.c||0),0),e=$('#gt');if(e)e.innerHTML=`<b class="${Math.abs(d-c)<.005?'ok':'bad'}">เดบิต ${fm(d)} / เครดิต ${fm(c)}</b>`}
+function addG(){const m=$('#msg'),R=S.g.filter(r=>r.a||+r.d||+r.c);
+ if(R.length<2)return m.textContent='ต้องมีอย่างน้อย 2 บรรทัด';
+ for(const r of R){if(!r.a)return m.textContent='กรุณาเลือกบัญชีให้ครบทุกบรรทัด';if(!(+r.d||+r.c))return m.textContent='บรรทัดที่เลือกบัญชีต้องมีจำนวนเงิน';if(+r.d&&+r.c)return m.textContent='แต่ละบรรทัดใส่เดบิตหรือเครดิตอย่างใดอย่างหนึ่ง';if((r.a==102||r.a==201)&&!r.p.trim())return m.textContent='บัญชี '+r.a+' ต้องระบุชื่อลูกหนี้/เจ้าหนี้'}
+ const d=R.reduce((a,r)=>a+(+r.d||0),0),c=R.reduce((a,r)=>a+(+r.c||0),0);
+ if(Math.abs(d-c)>=.005)return m.textContent='ยอดเดบิตและเครดิตไม่เท่ากัน';
+ const gr=S.gr||'',gn=S.gn||'รายการทั่วไป',gt=S.gt||'';S.gr=S.gn=S.gt='';S.g=[{a:'',p:'',d:'',c:''},{a:'',p:'',d:'',c:''}];
+ post('GJ',S.d,gr.trim(),gn,R.map(r=>[r.a,r.d,r.c,(r.p||'').trim()]),gt)}
+let lpT;const LP=id=>S.ro?'':`onpointerdown="lpT=setTimeout(()=>startEdit(${id}),600)" onpointerup="clearTimeout(lpT)" onpointerleave="clearTimeout(lpT)" onpointercancel="clearTimeout(lpT)" oncontextmenu="return false"`;
+function startEdit(id){const e=S.e.find(x=>x.id==id);if(!e)return;S.tab='j';S.bk=e.b;S.ed={id,d:e.d,r:e.r,desc:e.desc,t:e.t||'',l:e.l.map(l=>({a:String(l.a),p:l.p,d:l.d||'',c:l.c||''}))};draw();scrollTo(0,0)}
+function es(i,k,v){S.ed.l[i][k]=v;etot()}
+function etot(){const E=S.ed;if(!E)return;const d=E.l.reduce((a,r)=>a+(+r.d||0),0),c=E.l.reduce((a,r)=>a+(+r.c||0),0),x=$('#et');if(x)x.innerHTML=`<b class="${Math.abs(d-c)<.005?'ok':'bad'}">เดบิต ${fm(d)} / เครดิต ${fm(c)}</b>`}
+function editForm(){const E=S.ed;return `<div class="card fm b${S.bk}"><h3>✏️ แก้ไขรายการ – ${BK[S.bk]} ${E.r?' ('+esc(E.r)+')':''}</h3><div class=grid>
+<label>วันที่<input type=date value="${E.d}" oninput="S.ed.d=this.value" onchange="S.ed.d=this.value"></label><label>เลขที่เอกสาร<input value="${esc(E.r)}" oninput="S.ed.r=this.value"></label><label>คำอธิบายรายการ<input value="${esc(E.desc)}" oninput="S.ed.desc=this.value"></label><label>เงื่อนไขการชำระ<input list=tl value="${esc(E.t)}" oninput="S.ed.t=this.value"></label></div>
+<div class=sc style="margin-top:8px"><table><tr><th>บัญชี<th>ชื่อลูกหนี้/เจ้าหนี้ (102, 201)<th class=dd>เดบิต (Dr)<th class=cc>เครดิต (Cr)<th></tr>${E.l.map((r,i)=>`<tr><td><select onchange="es(${i},'a',this.value)"><option value="">เลือกบัญชี</option>${Object.keys(ACC).map(k=>`<option value=${k} ${r.a==k?'selected':''}>${k} ${ACC[k]}</option>`).join('')}</select><td><input list=pl value="${esc(r.p)}" oninput="es(${i},'p',this.value)"><td><input class=am inputmode=decimal value="${CM(r.d)}" oninput="am(this);es(${i},'d',N(this.value))"><td><input class=am inputmode=decimal value="${CM(r.c)}" oninput="am(this);es(${i},'c',N(this.value))"><td><button class=x onclick="S.ed.l.splice(${i},1);draw()">✕</button></tr>`).join('')}</table></div>
+<datalist id=pl>${parties()}</datalist>${TL}<div class=ar><button onclick="S.ed.l.push({a:'',p:'',d:'',c:''});draw()">+ เพิ่มบรรทัด</button> <span id=et></span></div><div id=msg class=err></div><button class=pri onclick=saveEdit()>บันทึกการแก้ไข</button> <button onclick="S.ed=null;draw()">ยกเลิก</button></div>`}
+function saveEdit(){const E=S.ed,m=$('#msg'),R=E.l.filter(r=>r.a||+r.d||+r.c);
+ if(R.length<2)return m.textContent='ต้องมีอย่างน้อย 2 บรรทัด';
+ for(const r of R){if(!r.a)return m.textContent='กรุณาเลือกบัญชีให้ครบทุกบรรทัด';if(!(+r.d||+r.c))return m.textContent='บรรทัดที่เลือกบัญชีต้องมีจำนวนเงิน';if(+r.d&&+r.c)return m.textContent='แต่ละบรรทัดใส่เดบิตหรือเครดิตอย่างใดอย่างหนึ่ง';if((r.a==102||r.a==201)&&!(r.p||'').trim())return m.textContent='บัญชี '+r.a+' ต้องระบุชื่อลูกหนี้/เจ้าหนี้'}
+ const d=R.reduce((a,r)=>a+(+r.d||0),0),c=R.reduce((a,r)=>a+(+r.c||0),0);
+ if(Math.abs(d-c)>=.005)return m.textContent='ยอดเดบิตและเครดิตไม่เท่ากัน';
+ const e=S.e.find(x=>x.id==E.id);e.d=E.d||e.d;e.r=(E.r||'').trim();e.desc=E.desc;e.t=(E.t||'').trim();e.l=R.map(r=>({a:+r.a,d:+r.d||0,c:+r.c||0,p:(r.a==102||r.a==201)?(r.p||'').trim():''}));e.l.sort((a,b)=>(a.d?0:1)-(b.d?0:1));S.vr={id:e.id,b:e.b};S.ed=null;save();draw()}
+function del(id){S.e=S.e.filter(e=>e.id!=id);save();draw()}
+function jlist(){const E=S.e.filter(e=>e.b==S.bk).sort(cmp);let D=0,C=0;
+ const rows=E.map(e=>e.l.map((l,i)=>{D+=l.d;C+=l.c;return `<tr class="en ${i?'':'f'} r${rc(l.a)}" ${LP(e.id)}><td>${i?'':fd(e.d)}<td>${i?'':esc(e.r)}<td class="${l.c?'in':''}"><a class="lk nm c${String(l.a)[0]}" onclick="goAcc(${l.a})">${ab(l.a)}${ACC[l.a]}</a>${l.p?` <small>(<a class=lk data-p="${esc(l.p)}" onclick="goP(${l.a},this.dataset.p)">${esc(l.p)}</a>)</small>`:''}<td>${i?'':esc(e.t)}<td class="n dd">${l.d?fm(l.d):''}<td class="n cc">${l.c?fm(l.c):''}<td>${i||S.ro?'':`<button class="x ed" onclick="startEdit(${e.id})">แก้ไข</button> <button class="x dl" onclick="del(${e.id})">ลบ</button>`}</tr>`}).join('')+`<tr class="en ds" ${LP(e.id)}><td><td><td>${esc(e.desc)}${chkH(e)}<td><td><td><td></tr>`).join('');
+ return `<div class=card><h3>${BK[S.bk]} <small>(${E.length} รายการ)</small></h3>${E.length?`<div class=sc><table><tr><th>วันที่<th>เลขที่<th>ชื่อบัญชี<th>เงื่อนไขการชำระ<th class="n dd">เดบิต (Dr)<th class="n cc">เครดิต (Cr)<th></tr>${rows}<tr class=tot><td colspan=4>รวม<td class=n>${fm(D)}<td class=n>${fm(C)}<td></tr></table></div><p class=mu>ผ่านรายการไปบัญชีแยกประเภททั่วไป และบัญชีย่อย (102, 201) อัตโนมัติแล้ว · กดชื่อบัญชีเพื่อไปดูบัญชีแยกประเภท · กดค้างที่รายการ (หรือกดปุ่ม แก้ไข) เพื่อแก้รายการที่บันทึกผิด</p>`:'<p class=mu>ยังไม่มีรายการ – กรอกฟอร์มด้านบน หรือกด “โหลดข้อมูลตัวอย่าง”</p>'}</div>`}
+function subV(){const s=S.sub,m={};S.e.forEach(e=>e.l.forEach(l=>{if(l.a==s&&l.p)m[l.p]=(m[l.p]||0)+(isDr(s)?l.d-l.c:l.c-l.d)}));
+ P=Object.keys(m).sort();const tot=r2(P.reduce((a,k)=>a+m[k],0)),cr=gl(s),ctl=cr.length?cr[cr.length-1].bal:0,ok=Math.abs(tot-ctl)<.005,nm=s==102?'ลูกหนี้':'เจ้าหนี้';
+ return `<div class="tabs b b${s==102?'SJ':'PJ'}"><button class="tb bSJ ${s==102?'on':''}" onclick="S.sub=102;S.party='';draw()">ลูกหนี้การค้า (102)</button><button class="tb bPJ ${s==201?'on':''}" onclick="S.sub=201;S.party='';draw()">เจ้าหนี้การค้า (201)</button></div>
+<div class="f2 b${s==102?'SJ':'PJ'}"><div class=card><h3>บัญชีย่อย${nm} <small>· <a class=lk onclick="goAcc(${s})">ดูบัญชีคุม ${s}</a></small></h3>${P.length?`<div class=sc><table><tr><th>ชื่อ${nm}<th class=n>ยอดคงเหลือ</tr>${P.map((k,i)=>`<tr class="cl r${rc(s)}" onclick="S.party=P[${i}];draw()"><td>${S.party==k?'▶ ':''}${esc(k)}<td class=n>${fm(m[k])}</tr>`).join('')}<tr class=tot><td>รวมบัญชีย่อย<td class=n>${fm(tot)}</tr></table></div>
+<p class="${ok?'ok':'bad'}">${ok?'✓ ยอดรวมบัญชีย่อยตรงกับบัญชีคุม':'ยอดรวมบัญชีย่อยไม่ตรงกับบัญชีคุม ('+fm(ctl)+')'}</p><p class=mu>แตะชื่อเพื่อดูรายละเอียด</p>`:'<p class=mu>ยังไม่มีรายการ</p>'}</div>
+${S.party&&m[S.party]!==undefined?`<div class=card><h3>${esc(S.party)}</h3>${glTable(gl(s,S.party),s)}</div>`:''}</div>`}
+function tbV(){let D=0,C=0;const rows=Object.keys(ACC).map(a=>{const net=S.e.reduce((x,e)=>x+e.l.filter(l=>l.a==a).reduce((y,l)=>y+l.d-l.c,0),0);const dr=net>.004?net:0,cr=net<-.004?-net:0;D+=dr;C+=cr;return `<tr class="cl r${rc(a)}" onclick="goAcc(${a})"><td>${ab(a)}<td>${ACC[a]}<td class="n dd">${dr?fm(dr):''}<td class="n cc">${cr?fm(cr):''}</tr>`}).join('');
+ const df=r2(D-C),ok=Math.abs(df)<.005;
+ const sb=[102,201].map(s=>{const m={};S.e.forEach(e=>e.l.forEach(l=>{if(l.a==s)m[l.p]=(m[l.p]||0)+(isDr(s)?l.d-l.c:l.c-l.d)}));const t=r2(Object.values(m).reduce((a,b)=>a+b,0)),cr=gl(s),c=cr.length?cr[cr.length-1].bal:0;return Math.abs(t-c)<.005?'':`<div class=alert>บัญชีย่อย ${s} ไม่ตรงกับบัญชีคุม</div>`}).join('');
+ return `${ok?'':`<div class=alert>⚠ งบทดลองไม่ดุล: ยอดเดบิต${df>0?'มากกว่า':'น้อยกว่า'}ยอดเครดิตอยู่ ${fm(Math.abs(df))} บาท กรุณาตรวจสอบรายการบันทึกบัญชี</div>`}${sb}
+<div class=card><h3>งบทดลอง Honyasanbook</h3><div class=sc><table><tr><th>รหัส<th>ชื่อบัญชี<th class="n dd">เดบิต (Dr)<th class="n cc">เครดิต (Cr)</tr>${rows}<tr class=tot style="${ok?'':'color:var(--r)'}"><td colspan=2>รวม<td class=n>${fm(D)}<td class=n>${fm(C)}</tr></table></div>
+<p class="${ok?'ok':'bad'}">${ok?'✓ ยอดเดบิตเท่ากับยอดเครดิต (งบทดลองดุล)':'ยอดเดบิตและเครดิตไม่เท่ากัน ผลต่าง '+fm(Math.abs(df))+' บาท'}</p><p class=mu>จัดทำจากยอดคงเหลือของบัญชีแยกประเภททั่วไป · กดที่แถวเพื่อไปดูบัญชีนั้น · ระบบ Periodic: ไม่บันทึกต้นทุนขาย/สินค้าคงเหลือรายครั้ง ปรับปรุงเมื่อสิ้นงวด</p></div>`}
+const PD='สำนักพิมพ์เดซี่',SC='โรงเรียนเลิศนิยมศึกษา',HY="ร้าน How's your day";
+const SM=[
+['CR','2026-12-01','เจ้าของนำเงินสดมาลงทุน',[[101,3e5,0],[301,0,3e5]],'เงินสด'],
+['PJ','2026-12-03','ซื้อหนังสือ ‘เป็นคนดีได้ ง่าย ๆ ด้วยตัวคุณเอง’ 120 เล่ม เป็นเงินเชื่อ – '+PD,[[501,3e4,0],[201,0,3e4,PD]],'2/15, n/30'],
+['CP','2026-12-04','จ่ายค่าขนส่งเข้า (ซื้อหนังสือวันที่ 3 ธ.ค.)',[[506,670,0],[101,0,670]],'เงินสด'],
+['SJ','2026-12-05','ขายหนังสือ ‘ชุดคำศัพท์ภาษาอังกฤษ’ และ ‘รวมเรื่องนิทานอีสป’ 250 เล่ม เป็นเงินเชื่อ – '+SC,[[102,5e4,0,SC],[401,0,5e4]],'3/10, n/30'],
+['CP','2026-12-05','จ่ายค่าขนส่งออก (ขายหนังสือวันที่ 5 ธ.ค.)',[[502,800,0],[101,0,800]],'เงินสด'],
+['GJ','2026-12-06','ส่งคืนหนังสือ 38 เล่ม (ซื้อวันที่ 3 ธ.ค.) เนื่องจากสภาพไม่สมบูรณ์ – '+PD,[[201,9500,0,PD],[402,0,9500]],''],
+['CP','2026-12-08','ซื้อเครื่องเขียนไว้ใช้จดบันทึกในร้าน (วัสดุสำนักงาน)',[[104,2300,0],[101,0,2300]],'เงินสด'],
+['GJ','2026-12-10','รับคืนหนังสือ 50 เล่ม (ขายวันที่ 5 ธ.ค.) เนื่องจากชำรุดเสียหาย – '+SC,[[507,1e4,0],[102,0,1e4,SC]],''],
+['SJ','2026-12-12','ขายหนังสือ ‘รู้ตัวอีกทีก็ทะลุมิติมาเป็นนกของตัวร้ายในนิยายสยองขวัญ’ 25 เล่ม เป็นเงินเชื่อ – '+HY,[[102,1e4,0,HY],[401,0,1e4]],'2/15, n/30'],
+['CP','2026-12-13','จ่ายค่าขนส่งออก (ขายหนังสือวันที่ 12 ธ.ค.)',[[502,300,0],[101,0,300]],'เงินสด'],
+['CR','2026-12-15','รับชำระหนี้ (ขายวันที่ 5 ธ.ค. หักรับคืน 10,000 แล้ว ส่วนลดจ่าย 3% = 1,200) – '+SC,[[101,38800,0],[508,1200,0],[102,0,4e4,SC]],'3/10, n/30'],
+['GJ','2026-12-16','ซื้อเครื่องตกแต่งร้านเป็นเงินเชื่อ – ร้านซันฉาย (เจ้าหนี้อื่น)',[[105,5e3,0],[202,0,5e3]],'1/10, n/30'],
+['GJ','2026-12-17','รับคืนหนังสือ 3 เล่ม เนื่องจากสภาพไม่ตรงตามมาตรฐานร้าน – '+HY,[[507,1200,0],[102,0,1200,HY]],''],
+['CP','2026-12-18','จ่ายชำระหนี้ (ซื้อวันที่ 3 ธ.ค. หักส่งคืน 9,500 แล้ว ส่วนลดรับ 2% = 410) – '+PD,[[201,20500,0,PD],[101,0,20090],[403,0,410]],'2/15, n/30'],
+['CP','2026-12-20','ซื้อหนังสือ ‘จิคาเอรุซัง’ 24 เล่ม เป็นเงินสด – สำนักพิมพ์ฮารุ',[[501,6e3,0],[101,0,6e3]],'เงินสด'],
+['CR','2026-12-22','รับค่าฝากวางสินค้า ประจำเดือนธันวาคม – ร้านปีเฮง',[[101,3e3,0],[404,0,3e3]],'เงินสด'],
+['CP','2026-12-23','เจ้าของถอนเงินฝากธนาคารของกิจการไปใช้ส่วนตัว [เงินฝากธนาคาร]',[[302,5e3,0],[103,0,5e3]],''],
+['CR','2026-12-24','รับชำระหนี้ (ขายวันที่ 12 ธ.ค. หักรับคืน 1,200 แล้ว ส่วนลดจ่าย 2% = 176) – '+HY,[[101,8624,0],[508,176,0],[102,0,8800,HY]],'2/15, n/30'],
+['CP','2026-12-26','ฝากเงินสดเข้าบัญชีธนาคารของกิจการ',[[103,5e4,0],[101,0,5e4]],''],
+['CP','2026-12-27','จ่ายค่าเช่าร้าน ประจำเดือนธันวาคม',[[503,5e3,0],[101,0,5e3]],'เงินสด'],
+['CP','2026-12-29','จ่ายเงินเดือนพนักงานผ่านบัญชีธนาคาร [เงินฝากธนาคาร]',[[504,4e4,0],[103,0,4e4]],''],
+['CP','2026-12-30','จ่ายค่าสาธารณูปโภค',[[505,2500,0],[101,0,2500]],'เงินสด']];
+function spV(){return `<div class="card fm bGJ"><h3>ตัวอย่างรายการค้าทั้งหมด (${SM.length} รายการ)</h3><div class=sc><table><tr><th>ที่<th>วันที่<th>บันทึกในสมุด<th>รายการค้า / เงื่อนไขการชำระ<th class=n>จำนวนเงิน</tr>${SM.map((x,i)=>`<tr><td>${i+1}<td>${fd(x[1])}<td>${BK[x[0]]}<td>${esc(x[2])}${x[4]?` <small>(${esc(x[4])})</small>`:''}<td class=n>${fm(x[3].reduce((a,l)=>a+(+l[1]||0),0))}</tr>`).join('')}</table></div><button class=pri onclick=sample()>โหลดตัวอย่างลงระบบ${S.e.length?' (แทนที่ข้อมูลเดิม)':''}</button> <button onclick="S.sp=0;draw()">ปิด</button></div>`}
+function recV(){const E=S.e.slice().sort(cmp);
+ return `<div class="card fm bGJ"><h3>รายการค้าที่บันทึกไว้ทั้งหมด (${E.length} รายการ)</h3>${E.length?`<div class=sc><table><tr><th>ที่<th>วันที่<th>เลขที่<th>สมุดที่บันทึก<th>รายการค้า / เงื่อนไขการชำระ<th class=n>จำนวนเงิน</tr>${E.map((e,i)=>`<tr class=cl onclick="S.sp=0;S.tab='j';S.bk='${e.b}';S.ed=null;draw();scrollTo(0,0)"><td>${i+1}<td>${fd(e.d)}<td>${esc(e.r)}<td>${BK[e.b]}<td>${esc(e.desc)}${e.t?` <small>(${esc(e.t)})</small>`:''}<td class=n>${fm(e.l.reduce((a,l)=>a+l.d,0))}</tr>`).join('')}</table></div><p class=mu>แตะแถวเพื่อไปที่สมุดรายวันของรายการนั้น</p>`:'<p class=mu>ยังไม่มีรายการค้าที่บันทึก – กรอกในสมุดรายวัน หรือกด “โหลดข้อมูลตัวอย่าง”</p>'}<button onclick="S.sp=0;draw()">ปิด</button></div>`}
+function sample(){bkSave();S.e=[];S.n=1;S.cn=C0();SM.forEach(x=>S.e.push(mk(x[0],x[1],'',x[2],x[3],x[4])));S.sp=0;S.cf='';S.vr=null;S.party='';save();draw();scrollTo(0,0)}
+let REF=null;
+const LINK='https://claude.ai/artifact/BdwAT8YZNRUhYDccNLkdML';
+const stat=()=>REF?(S.ro?'👁 โหมดดูอย่างเดียว (ผู้ที่ได้รับแชร์ลิงก์) · ข้อมูลล่าสุดที่เจ้าของบันทึก':S.msg?esc(S.msg):S.dirty?'⏳ กำลังบันทึกอัตโนมัติ…':S.at?'บันทึกขึ้นระบบแล้ว '+new Date(S.at).toLocaleString('th-TH'):'ยังไม่เคยบันทึกขึ้นระบบ'):'⚠ ขณะนี้เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ข้อมูลอาจหายได้';
+async function initDb(){try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;let w=true;try{const u=await claude.use('user');if(u)w=await u.canEdit()}catch(e){}
+ S.ro=!w;REF=db.doc('books/main');
+ REF.onSnapshot(snap=>{const first=!S.seen;S.seen=1;const up=()=>{S.dirty=1;clearTimeout(window._at);window._at=setTimeout(()=>saveDb(1),700)};
+ if(!snap.exists){if(S.e.length&&!S.ro)up();draw();return}
+ const d=mig(snap.data()),de=d.e||[];
+ if(first&&!S.ro&&S.e.length&&!de.length){up();draw();return}
+ if(!S.dirty&&d.at!==S.at&&JSON.stringify(de)!==JSON.stringify(S.e)){if(first&&S.e.length&&!S.ro)bkSave();S.e=de;S.n=d.n||1;S.cn=d.cn||C0();S.at=d.at;S.party='';draw()}else{if(!S.dirty)S.at=d.at;drawAct()}},e=>{})}catch(e){}}
+async function saveDb(auto){if(!REF||S.ro||S.busy)return;const v0=S.ver||0;S.busy=1;S.msg='';auto?drawAct():draw();try{const at=new Date().toISOString();await REF.set(JSON.parse(JSON.stringify({e:S.e,n:S.n,cn:S.cn,at,v:3})));S.dirty=(S.ver||0)!==v0?1:0;S.at=at}catch(e){S.msg='บันทึกไม่สำเร็จ ลองกดบันทึกอีกครั้ง'}S.busy=0;auto?drawAct():draw();if(S.dirty&&!S.msg)setTimeout(()=>saveDb(1),300)}
+function shV(){return `<div class="card fm bGJ"><h3>🔗 แชร์รายการค้าให้คนอื่นดู</h3><p>ลิงก์สำหรับเปิดดูบัญชีของ Honyasanbook (ผู้ดูแก้ไขข้อมูลไม่ได้):</p><input id=lnk value="${LINK}" readonly onclick="this.select()"><div style="margin-top:8px"><button onclick="cp()">คัดลอกลิงก์</button> <button onclick="S.sh=0;draw()">ปิด</button> <b id=cpm class=ok></b></div><p class=mu>ก่อนส่งลิงก์ ให้กด “บันทึก” เพื่อให้ผู้ดูเห็นข้อมูลล่าสุด และเจ้าของต้องเปิดสิทธิ์แชร์ของหน้านี้ในเมนูแชร์ของ Claude (ตั้งให้ผู้รับเป็นผู้ดู)</p></div>`}
+function cp(){const i=$('#lnk');i.select();let ok=0;try{ok=document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(LINK);ok=1}catch(e){}$('#cpm').textContent=ok?'คัดลอกแล้ว':'แตะที่ช่องลิงก์แล้วคัดลอกด้วยตนเอง'}
+const N=v=>String(v??'').replace(/,/g,'');
+const CM=v=>{v=N(v).replace(/[^\d.]/g,'');const p=v.split('.');let i=p[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.length>1?i+'.'+p.slice(1).join('').slice(0,2):i};
+function am(el){const pos=el.selectionStart,old=el.value,nb=old.slice(0,pos).replace(/[^\d.]/g,'').length;el.value=CM(old);let n=0,k=0;for(;k<el.value.length&&n<nb;k++){if(/[\d.]/.test(el.value[k]))n++}try{el.setSelectionRange(k,k)}catch(e){}}
+const SIDEW={401:['d','บัญชีขายปกติอยู่ด้านเครดิต (รับคืนสินค้าใช้ 507)'],501:['c','บัญชีซื้อปกติอยู่ด้านเดบิต (ส่งคืนสินค้าใช้ 402)'],403:['d','ส่วนลดรับปกติอยู่ด้านเครดิต'],508:['c','ส่วนลดจ่ายปกติอยู่ด้านเดบิต'],507:['c','รับคืนและส่วนลดปกติอยู่ด้านเดบิต'],402:['d','ส่งคืนและส่วนลดปกติอยู่ด้านเครดิต'],301:['d','ทุนปกติอยู่ด้านเครดิต (การถอนใช้ส่วนตัวใช้ 302)'],302:['c','ถอนใช้ส่วนตัวปกติอยู่ด้านเดบิต']};
+const EXPS=[502,503,504,505,506,104,105,501,302];
+const RULE={PJ:{ok:[501,201],s:{501:'d',201:'c'},dr:[501],cr:[201]},SJ:{ok:[102,401],s:{102:'d',401:'c'},dr:[102],cr:[401]},CR:{ok:[101,103,102,401,301,404,405,508],s:{101:'d',103:'d',102:'c',401:'c',301:'c',404:'c',405:'c',508:'d'},dr:[],cr:[],cash:'d'},CP:{ok:[101,103,201,202,403,...EXPS],s:{201:'d',202:'d',403:'c',...Object.fromEntries(EXPS.map(a=>[a,'d']))},dr:[],cr:[],cash:'c'}};
+const tp=t=>{const m=(t||'').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+)/);return m?{p:+m[1],d:+m[2]}:null};
+function inv(b,p,d){return S.e.filter(x=>x.b==b&&x.d<=d&&x.l.some(l=>l.p==p)).sort(cmp).pop()}
+function lk(){const b=S.bk;if(b!='CR'&&b!='CP')return;const t=TY[b][S.ti]||TY[b][0],h=$('#lki'),fp=$('#fp'),ft=$('#ft');if(!t.p||!h||!fp)return;const p=fp.value.trim();
+ if(!p){h.innerHTML='';return}
+ const d=($('#fd')||{}).value||today,e=inv(b=='CP'?'PJ':'SJ',p,d);
+ if(!e){h.innerHTML=`<span class=mu>ไม่พบรายการ${b=='CP'?'ซื้อเชื่อ':'ขายเชื่อ'}ของ “${esc(p)}” ก่อนวันที่นี้</span>`;return}
+ const tm=e.t||'',am=e.l.reduce((a,l)=>a+((l.a==201||l.a==102)?(l.c||l.d):0),0),T=tp(tm),days=Math.round((new Date(d)-new Date(e.d))/864e5);
+ if(ft&&(!ft.value||ft.dataset.auto)){ft.value=tm;ft.dataset.auto=tm?'1':''}
+ const ca=b=='CP'?201:102,ps={id:1e9,d},nb=Math.max(bal(ca,p,ps),0),rt=ret(ca,p,ps),nbH=`<br>ยอดคงค้างสุทธิ <b>${fm(nb)}</b>${rt>0?` (หัก${b=='CP'?'ส่งคืน':'รับคืน'}แล้ว ${fm(rt)})`:''}${T&&days<=T.d?` · ส่วนลด ${T.p}% = <b>${fm(r2(nb*T.p/100))}</b> · ชำระสุทธิ <b>${fm(r2(nb*(1-T.p/100)))}</b> (คิดส่วนลดหลังหักส่งคืน/รับคืน)`:''}`;
+ h.innerHTML=`🔗 เชื่อมกับ ${BK[e.b]} ${esc(e.r||'')} วันที่ ${fd(e.d)} ยอด ${fm(am)} · เงื่อนไข: <b>${esc(tm)||'ไม่ได้ระบุ'}</b>`+(T?` · ผ่านไป ${days} วัน: ${days<=T.d?`<b class=ok>อยู่ในระยะส่วนลด ${T.p}% (ภายใน ${T.d} วัน)</b>`:`<b class=bad>เกินระยะส่วนลด ${T.d} วัน</b>`}`:'')+nbH}
+function ret(a,p,e){let r=0;S.e.forEach(x=>{if(x.b=='GJ'&&x.id!==e.id&&cmp(x,e)<0)x.l.forEach(l=>{if(l.a==a&&l.p==p)r+=a==201?l.d-l.c:l.c-l.d})});return r2(r)}
+function gross(a,p,e){let g=0;S.e.forEach(x=>{if((x.b=='PJ'||x.b=='SJ')&&x.id!==e.id&&cmp(x,e)<0)x.l.forEach(l=>{if(l.a==a&&l.p==p)g+=a==201?l.c-l.d:l.d-l.c})});return r2(g)}
+function bal(a,p,e){let b=0;S.e.forEach(x=>{if(x.id!==e.id&&cmp(x,e)<0)x.l.forEach(l=>{if(l.a==a&&l.p==p)b+=isDr(a)?l.d-l.c:l.c-l.d})});return r2(b)}
+function chk(e){const R=[],L=e.l,B=e.b,D=r2(L.reduce((a,l)=>a+l.d,0)),C=r2(L.reduce((a,l)=>a+l.c,0)),nm=a=>a+' '+ACC[a];
+ if(Math.abs(D-C)>=.005)R.push(`เดบิต (${fm(D)}) ไม่เท่ากับเครดิต (${fm(C)}) ผลต่าง ${fm(Math.abs(D-C))} บาท`);
+ L.forEach(l=>{if((l.a==102||l.a==201)&&!l.p)R.push(`บัญชี ${nm(l.a)} ต้องระบุชื่อ${l.a==102?'ลูกหนี้':'เจ้าหนี้'}`);const w=SIDEW[l.a];if(w&&((w[0]=='d'&&l.d)||(w[0]=='c'&&l.c)))R.push(w[1])});
+ const U=RULE[B];
+ if(U){const x=[...new Set(L.filter(l=>!U.ok.includes(+l.a)).map(l=>+l.a))];if(x.length)R.push(`${BK[B]} ไม่ควรมีบัญชี ${x.map(nm).join(', ')} (ควรบันทึกในสมุดที่ตรงกับรายการ)`);
+  U.dr.forEach(a=>{if(!L.some(l=>l.a==a&&l.d))R.push(`${BK[B]} ต้องมีเดบิต ${nm(a)}`)});U.cr.forEach(a=>{if(!L.some(l=>l.a==a&&l.c))R.push(`${BK[B]} ต้องมีเครดิต ${nm(a)}`)});
+  if(U.cash&&!L.some(l=>(l.a==101||l.a==103)&&(U.cash=='d'?l.d:l.c)))R.push(`${BK[B]} ต้องมี${U.cash=='d'?'เดบิต':'เครดิต'}เงินสดหรือเงินฝากธนาคาร`);if(B=='CP')L.forEach(l=>{if((l.a==101||l.a==103)&&l.d&&!L.some(x=>(x.a==101||x.a==103)&&x.a!=l.a&&x.c))R.push(`${BK[B]}: ${nm(l.a)} ปกติอยู่ด้านเครดิต เว้นแต่เป็นการโอนระหว่างเงินสดกับเงินฝากธนาคาร`)});L.forEach(l=>{const s=U.s[l.a];if(s&&((s=='d'&&l.c)||(s=='c'&&l.d)))R.push(`${BK[B]}: ${nm(l.a)} ควรอยู่ด้าน${s=='d'?'เดบิต':'เครดิต'}`)})}
+ if(B=='GJ'){if(L.some(l=>l.a==101||l.a==103))R.push('รายการที่มีเงินสดควรบันทึกในสมุดรายวันรับเงินหรือจ่ายเงิน');
+  if(L.length==2&&L.some(l=>l.a==501&&l.d)&&L.some(l=>l.a==201&&l.c))R.push('ซื้อสินค้าเชื่อควรบันทึกในสมุดรายวันซื้อ');
+  if(L.length==2&&L.some(l=>l.a==102&&l.d)&&L.some(l=>l.a==401&&l.c))R.push('ขายสินค้าเชื่อควรบันทึกในสมุดรายวันขาย')}
+ const sl=L.find(l=>l.p&&((l.a==201&&l.d)||(l.a==102&&l.c))),dl=L.find(l=>(l.a==403&&l.c)||(l.a==508&&l.d));
+ if(sl){const amt=sl.d||sl.c,b=Math.max(bal(sl.a,sl.p,e),0);if(amt>b+.004)R.push(`ตัดหนี้${sl.a==102?'ลูกหนี้':'เจ้าหนี้'} “${sl.p}” จำนวน ${fm(amt)} เกินยอดคงค้าง ${fm(b)} อยู่ ${fm(amt-b)} — ตรวจสอบว่าหัก${sl.a==102?'สินค้าที่รับคืน':'สินค้าที่ส่งคืน'}และส่วนลดแล้วหรือยัง`);
+  if(dl){const disc=dl.c||dl.d,base=sl.d||sl.c,T=(e.t||'').match(/(\d+(?:\.\d+)?)\s*\/\s*\d+/);
+   if(!T)R.push(`มีส่วนลด ${fm(disc)} แต่เงื่อนไขการชำระไม่ได้ระบุส่วนลด (เช่น 2/10, n/30)`);
+   else{const x=r2(base*(+T[1])/100);if(Math.abs(x-disc)>.5){const rt=ret(sl.a,sl.p,e),w=sl.a==102?'รับคืน':'ส่งคืน',gs=gross(sl.a,sl.p,e);R.push(`ส่วนลด ${fm(disc)} ไม่ตรงเงื่อนไข ${T[1]}% ของยอดตัดหนี้ ${fm(base)} (ควรเป็น ${fm(x)})`+(rt>0?` — ต้องหักสินค้าที่${w} ${fm(rt)} ก่อนคำนวณส่วนลด: ยอด${sl.a==102?'ขาย':'ซื้อ'} ${fm(gs)} − ${w} ${fm(rt)} = ${fm(r2(gs-rt))} แล้วจึงคิดส่วนลด ${T[1]}%`:' — ตรวจสอบฐานการคำนวณส่วนลด'))}}}}
+ if(sl&&(B=='CP'||B=='CR')){const iv=inv(B=='CP'?'PJ':'SJ',sl.p,e.d);if(iv){const Ti=tp(iv.t),dy=Math.round((new Date(e.d)-new Date(iv.d))/864e5);if(Ti&&dl&&dy>Ti.d)R.push(`ชำระหลัง ${dy} วัน เกินระยะส่วนลด ${Ti.d} วัน ตามเงื่อนไข (${iv.t}) แต่มีการบันทึกส่วนลด`);if(iv.t&&(e.t||'').trim()&&iv.t.trim()!==(e.t||'').trim())R.push(`เงื่อนไขการชำระ (${e.t}) ไม่ตรงกับรายการ${B=='CP'?'ซื้อ':'ขาย'}ก่อนหน้า (${iv.t})`)}}
+ return R}
+function chkH(e){const R=chk(e);return R.length?R.map(x=>`<div class=bad>⚠ ${esc(x)}</div>`).join(''):'<div class=ok style="font-size:12px">✓ ตรวจแล้วถูกต้อง</div>'}
+function vrH(){const v=S.vr;if(!v||v.b!=S.bk)return'';const e=S.e.find(x=>x.id==v.id);if(!e)return'';const R=chk(e);
+ return `<div class="card vr ${R.length?'':'good'}"><h3 class="${R.length?'bad':'ok'}">${R.length?'⚠ ตรวจพบความผิดปกติ '+R.length+' ประเด็น ในรายการที่เพิ่งบันทึก':'✓ ตรวจสอบรายการที่เพิ่งบันทึกแล้ว ถูกต้อง'}</h3><p class=mu style="margin:0 0 6px">${esc(e.desc)}</p>${R.length?R.map(x=>`<div class=bad>• ${esc(x)}</div>`).join('')+'<p class=mu>แก้ไขได้โดยกดปุ่ม แก้ไข ที่รายการนั้น':'<div class=ok>เดบิตเท่ากับเครดิต · บัญชีที่ใช้ตรงตาม'+BK[e.b]+' · ยอดตัดหนี้ไม่เกินยอดคงค้าง และส่วนลดตรงเงื่อนไข</div>'}<button onclick="S.vr=null;draw()">ปิด</button></div>`}
+function bkSave(){try{if(S.e.length)localStorage.setItem('hys2_bk',JSON.stringify({e:S.e,n:S.n,cn:S.cn,v:3,t:new Date().toISOString()}))}catch(e){}}
+function bkBtn(){try{if(S.ro)return'';const b=JSON.parse(localStorage.getItem('hys2_bk')||'null');return b&&b.e&&b.e.length?`<button onclick="restoreBk()">↩ กู้ข้อมูลสำรอง (${b.e.length})</button> `:''}catch(e){return''}}
+function restoreBk(){try{const b=mig(JSON.parse(localStorage.getItem('hys2_bk')));S.e=b.e;S.n=b.n||1;S.cn=b.cn||C0();S.vr=null;S.party='';save();draw()}catch(e){}}
+function clr(){bkSave();S.vr=null;S.e=[];S.n=1;S.cn=C0();S.cf='';S.party='';save();draw()}
+function drawAct(){
+ $('#act').innerHTML=S.cf?`<span class=mu>${S.cf=='load'?'แทนที่ข้อมูลเดิมด้วยตัวอย่าง?':'ลบข้อมูลทั้งหมด?'}</span> <button class=pri style="margin:0" onclick="${S.cf=='load'?'sample()':'clr()'}">ยืนยัน</button> <button onclick="S.cf='';draw()">ยกเลิก</button>`:`<button onclick="S.sp=!S.sp;draw()">รายการค้า (${S.e.length})</button> ${S.ro?'':`<button onclick="${S.e.length?"S.cf='load';draw()":'sample()'}">โหลดข้อมูลตัวอย่าง</button> <button class=d onclick="S.cf='clear';draw()">ล้างข้อมูล</button>`} ${REF&&!S.ro?`<button class="${S.dirty?'pri':''}" style="margin:0" onclick="saveDb()" ${S.busy?'disabled':''}>${S.busy?'กำลังบันทึก…':S.dirty?'💾 บันทึก ●':'✓ บันทึกแล้ว'}</button>`:''} ${bkBtn()}<button onclick="S.sh=!S.sh;draw()">🔗 แชร์ลิงก์</button><div class=mu style="width:100%;font-size:12px;text-align:right;margin-top:4px">${stat()}</div>`;}
+function draw(){drawAct();
+ const T=[['j','สมุดรายวัน'],['l','บัญชีแยกประเภท'],['s','บัญชีย่อย'],['t','งบทดลอง']];
+ let v='';
+ if(S.tab=='j')v=`<div class="tabs b b${S.bk}">${Object.keys(BK).map(k=>`<button class="tb b${k} ${S.bk==k?'on':''}" onclick="S.bk='${k}';S.ti=0;S.ed=null;draw()">${BK[k]}</button>`).join('')}</div><div class="f2 b${S.bk}">${S.ro?'':S.ed?editForm():formHTML()}${vrH()}${jlist()}</div>`;
+ else if(S.tab=='l')v=`<div class=card><h3>เลือกบัญชีแยกประเภทที่ต้องการดู</h3><div class=chips>${Object.keys(ACC).map(a=>`<button class="tb a${a[0]} ${S.acc==a?'on':''}" onclick="S.acc='${a}';draw()">${a} ${ACC[a]}</button>`).join('')}</div></div><div class=card><h3>${ab(S.acc)}${ACC[S.acc]}</h3>${S.acc==102||S.acc==201?`<p><a class=lk onclick="S.tab='s';S.sub=${S.acc};S.party='';draw()">ดูบัญชีแยกประเภทย่อยรายตัว →</a></p>`:''}${glTable(gl(S.acc),S.acc)}</div>`;
+ else if(S.tab=='s')v=subV();else v=tbV();
+ $('#app').innerHTML=(S.sh?shV():'')+(S.sp?recV():'')+`<div class="tabs m t${S.tab}">${T.map(t=>`<button class="tb t${t[0]} ${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';draw()">${t[1]}</button>`).join('')}</div><div class="f1 t${S.tab}">`+legend()+v+`</div>`;gtot();etot();lk()}
+draw();initDb();
+</script></body></html>
